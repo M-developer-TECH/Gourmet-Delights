@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Boy Login | Gourmet Delights</title>
+    <link rel="stylesheet" href="stylesheets/index.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Delivery Boy Login</h2>
+        <form id="deliveryLoginForm">
+            <div>
+                <label for="username">Username:</label>
+                <input type="text" id="username" required> <!-- Changed from type="username" to type="text" -->
+            </div>
+            <div>
+                <label for="password">Password:</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <p id="loginMessage" style="color:red;"></p>
+    </div>
+
+    <script>
+    const form = document.getElementById('deliveryLoginForm');
+    const loginMessage = document.getElementById('loginMessage');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        try {
+            const response = await fetch('/api/delivery/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                // Login successful - redirect without token handling
+                window.location.href = '/delivery'; // redirect to delivery panel
+            } else {
+                loginMessage.textContent = data.message;
+            }
+        } catch (err) {
+            loginMessage.textContent = 'Server error. Try again.';
+            console.error(err);
+        }
+    });
+    </script>
+
+</body>
+</html>

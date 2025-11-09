@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Gourmet Delights</title>
+    <link rel="stylesheet" href="stylesheets/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Admin Dashboard - Now shown directly without login -->
+    <div id="admin-dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-utensils"></i> <span>Admin Panel</span></h2>
+                <button class="sidebar-toggle" id="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <div class="sidebar-menu">
+                <div class="menu-item active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="menu-item" data-page="orders">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                </div>
+                <div class="menu-item" data-page="products">
+                    <i class="fas fa-pizza-slice"></i>
+                    <span>Products</span>
+                </div>
+                <div class="menu-item" data-page="customers">
+                    <i class="fas fa-users"></i>
+                    <span>Customers</span>
+                </div>
+                <div class="menu-item" data-page="order-history">
+                    <i class="fas fa-history"></i>
+                    <span>Order History</span>
+                </div>
+                <div class="menu-item" data-page="subscribed">
+                    <i class="fas fa-envelope"></i>
+                    <span>Subscribed</span>
+                </div>
+                <div class="menu-item" data-page="messages">
+                    <i class="fas fa-comment"></i>
+                    <span>Messages</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-left">
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">AD</div>
+                    <span>Admin User</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="page-section active">
+                <div class="dashboard-cards">
+                    <div class="card card-1">
+                        <div class="card-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3>Total Orders</h3>
+                        <div class="value" id="total-orders">0</div>
+                        <div class="change positive">+12% from last month</div>
+                    </div>
+                    <div class="card card-2">
+                        <div class="card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Pending Orders</h3>
+                        <div class="value" id="pending-orders">0</div>
+                        <div class="change positive">+5% from last month</div>
+                    </div>
+                    <div class="card card-3">
+                        <div class="card-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h3>Total Revenue</h3>
+                        <div class="value" id="total-revenue">$0</div>
+                        <div class="change positive">+18% from last month</div>
+                    </div>
+                    <div class="card card-4">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Total Customers</h3>
+                        <div class="value" id="total-customers">0</div>
+                        <div class="change positive">+8% from last month</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Recent Orders</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <table id="recent-orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Recent orders populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders" class="page-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">All Orders</h3>
+                        <div class="table-actions">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="order-search" placeholder="Search orders...">
+                            </div>
+                            <button class="btn btn-filter">
+                                <i class="fas fa-filter"></i> Filter
+                            </button>
+                        </div>
+                    </div>
+                    <table id="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order num</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Orders populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="products" class="page-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Food Products</h3>
+                        <div class="table-actions">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="product-search" placeholder="Search products...">
+                            </div>
+                            <button class="btn btn-add" id="add-product-btn">
+                                <i class="fas fa-plus"></i> Add Product
+                            </button>
+                            
+                        </div>
+                    </div>
+                    <table id="products-table">
+                        <link rel="icon" type="image/x-icon" href="/favicon.ico">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Category</th>
+                                <th>Availability</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Products populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Customers Section -->
+            <div id="customers" class="page-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Customers</h3>
+                        <div class="table-actions">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="customer-search" placeholder="Search customers...">
+                            </div>
+                        </div>
+                    </div>
+                    <table id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Registration Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Users populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Order History Section -->
+            <div id="order-history" class="page-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Order History</h3>
+                        <div class="table-actions">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="order-history-search" placeholder="Search orders...">
+                            </div>
+                        </div>
+                    </div>
+                    <table id="order-history-table">
+                        <thead>
+                            <tr>
+                                <th>Customer Name</th>
+                                <th>Address</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Order history populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Subscribed Section -->
+            <div id="subscribed" class="page-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Subscribed</h3>
+                        <div class="table-actions">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="subscribed-search" placeholder="Search subscribers...">
+                            </div>
+                        </div>
+                    </div>
+                    <table id="subscribed-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Email</th>
+                                <th>Subscription Date</th>
+                                <th>Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Subscribers populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Messages Section -->
+            <div id="messages" class="page-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Messages</h3>
+                        <div class="table-actions">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="messages-search" placeholder="Search messages...">
+                            </div>
+                        </div>
+                    </div>
+                    <table id="messages-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Messages populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Modal -->
+        <div class="modal" id="product-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="product-modal-title">Add Product</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <form id="product-form">
+                    <input type="hidden" id="product-id">
+                    <div class="form-group">
+                        <label for="product-name">Product Name</label>
+                        <input type="text" id="product-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">Price</label>
+                        <input type="number" id="product-price" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-category">Category</label>
+                        <select id="product-category" required>
+                            <option value="">Select Category</option>
+                            <option value="appetizers">Appetizers</option>
+                            <option value="mains">Main Courses</option>
+                            <option value="desserts">Desserts</option>
+                            <option value="beverages">Beverages</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-image">Image URL</label>
+                        <input type="text" id="product-image">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-available">Availability</label>
+                        <select id="product-available" required>
+                            <option value="true">Available</option>
+                            <option value="false">Not Available</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary close-modal">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Order Details Modal -->
+        <div class="modal" id="order-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Order Details</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="order-details-grid">
+                        <div class="detail-group">
+                            <label>Order ID:</label>
+                            <span id="modal-order-id"></span>
+                        </div>
+                        <div class="detail-group">
+                            <label>Customer:</label>
+                            <span id="modal-customer"></span>
+                        </div>
+                        <div class="detail-group">
+                            <label>Email:</label>
+                            <span id="modal-email"></span>
+                        </div>
+                        <div class="detail-group">
+                            <label>Phone:</label>
+                            <span id="modal-phone"></span>
+                        </div>
+                        <div class="detail-group">
+                            <label>Address:</label>
+                            <span id="modal-address"></span>
+                        </div>
+                        <div class="detail-group">
+                            <label>City:</label>
+                            <span id="modal-city"></span>
+                        </div>
+                        <div class="detail-group full-width">
+                            <label>Instructions:</label>
+                            <span id="modal-instructions"></span>
+                        </div>
+                    </div>
+
+                    <div class="order-items">
+                        <h4>Order Items</h4>
+                        <table id="modal-items-table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Qty</th>
+                                    <th>Price</th>
+                                    <th>Image</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Items will populate here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="order-totals">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span>$<span id="modal-subtotal"></span></span>
+                        </div>
+                        <div class="total-row">
+                            <span>Tax:</span>
+                            <span>$<span id="modal-tax"></span></span>
+                        </div>
+                        <div class="total-row total">
+                            <span>Total:</span>
+                            <span>$<span id="modal-total"></span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-accept" id="modal-accept-btn">Accept</button>
+                    <button class="btn btn-reject" id="modal-reject-btn">Reject</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message Modal -->
+        <div id="messageModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Message Details</h3>
+                    <span id="closeMessageModal" class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="detail-group">
+                        <label>Name:</label>
+                        <span id="modalName"></span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Email:</label>
+                        <span id="modalemail"></span>
+                    </div>
+                    <div class="detail-group full-width">
+                        <label>Message:</label>
+                        <p id="modalMessage"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ADD THIS TO YOUR NAVIGATION MENU - Put it with other menu-items -->
+<li class="menu-item" data-page="delivery">
+  <span>🚚 Delivery</span>
+</li>
+<!-- ADD THIS TO YOUR ADMIN.HTML FILE - Put it with other page-sections -->
+<div id="delivery" class="page-section">
+  <div class="section-header">
+    <h2>🚚 Delivery Management</h2>
+    <p>Manage orders that are out for delivery</p>
+  </div>
+  
+  <div class="table-container">
+    <table id="delivery-table" class="data-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Email</th>
+          <th>Address</th>
+          <th>City</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Order Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Delivery orders will be loaded here dynamically -->
+      </tbody>
+    </table>
+  </div>
+</div>
+    <script src="JavaScripts/admin.js"></script>
+</body>
+
+</html>
